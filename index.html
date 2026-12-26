@@ -11,7 +11,7 @@
 <meta property="og:description" content="가입 방식과 인원, 객실 요금을 넣으면 1인당 크루즈 비용이 바로 나와요.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--u:clamp(0px,(100svh - 600px)/14,7px);color-scheme:light dark;--bg:light-dark(#FAF7F2,#0e1c2c);--card:light-dark(#fff,#17293d);--ink:light-dark(#1B3A5C,#f3eee4);--sub:light-dark(#5b6b7d,#b3bfcc);--line:light-dark(#ece7dd,#2b3f55);--rw:light-dark(#8a6414,#e8cd8d);--pick:light-dark(#1B3A5C,#f3eee4);--pickink:light-dark(#fff,#14263a)}
+:root{--u:clamp(0px,(100svh - 640px)/14,5px);color-scheme:light dark;--bg:light-dark(#FAF7F2,#0e1c2c);--card:light-dark(#fff,#17293d);--ink:light-dark(#1B3A5C,#f3eee4);--sub:light-dark(#5b6b7d,#b3bfcc);--line:light-dark(#ece7dd,#2b3f55);--rw:light-dark(#8a6414,#e8cd8d);--pick:light-dark(#1B3A5C,#f3eee4);--pickink:light-dark(#fff,#14263a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px}
@@ -32,11 +32,13 @@ h1{font-size:14px;line-height:1.3;font-weight:700;margin:0 0 4px}
 .scr span{font-size:12px;line-height:1.3;white-space:nowrap}.scr small{display:block;font-size:12px;color:#5b6b7d}
 #pp{font-size:25px;line-height:1.4;font-weight:700;white-space:nowrap}
 @media(max-width:350px){#pp{font-size:22px}.lcd svg{width:43px;height:56px}}
+.tip{font-size:12px;line-height:1.4;color:var(--sub);margin:5px 2px 0}
 h2{font-size:clamp(12.5px,4vw,14px);letter-spacing:-.02em;font-weight:700;margin:calc(9px + var(--u)) 0 4px;line-height:1.35}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:14px;padding:4px}
 .keys label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(48px + var(--u)*1.5);border-radius:11px;text-align:center;cursor:pointer}
 .keys input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .keys b{font-size:18px;font-weight:700;line-height:1.2}.keys span{font-size:12px;line-height:1.25}
+.keys small{font-size:11px;line-height:1.2;opacity:.85}
 .keys em{position:absolute;top:-16px;right:2px;font-style:normal;font-size:19px;line-height:1.2;pointer-events:none}
 .keys label:has(:checked){background:var(--pick);color:var(--pickink)}
 .keys label:has(:focus-visible){outline:2px solid var(--rw);outline-offset:1px}
@@ -48,9 +50,10 @@ h2{font-size:clamp(12.5px,4vw,14px);letter-spacing:-.02em;font-weight:700;margin
 <div class="keys" role="radiogroup" aria-label="가입 방식">
 <label><input type="radio" name="plan" id="p1"><b>$200</b><span>클래식</span></label>
 <label><input type="radio" name="plan" id="p2"><b>$500</b><span>프리미엄</span></label>
-<label><input type="radio" name="plan" id="p3" checked><em aria-hidden="true">🔥</em><b>$700</b><span>업그레이드</span></label>
+<label><input type="radio" name="plan" id="p3" checked><em aria-hidden="true">🔥</em><b>$700</b><span>업그레이드</span><small>200 + 500</small></label>
 </div>
 <div class="r" aria-live="polite"><span>적립되는 리워드</span><b id="rpBig"></b></div>
+<p class="tip">업그레이드 후 1회에 한해 다운그레이드할 수 있어요.</p>
 <style>
 .box{background:var(--card);border-radius:14px;padding:0 16px}
 .l{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:calc(37px + var(--u));font-size:15px;border-bottom:1px solid var(--line)}.l:last-child{border:0}.l[hidden]{display:none}
@@ -108,6 +111,7 @@ details>:last-child{margin-bottom:14px}
 <p class="hint">유료 옵션: 음료, 와이파이, 예약 보호</p>
 <p class="hint">개별 지출: 기항지 투어, 이동비, 기항지 식사</p>
 </details>
+<p class="tip">크루즈는 기본적으로 도보 투어가 가능한 곳이 많아요.</p>
 <style>
 @media(min-width:360px) and (min-height:690px){
 h1{font-size:15px}.scr span,.scr small,.keys span{font-size:13px}#pp{font-size:28px}
@@ -170,9 +174,11 @@ const calc=()=>{
 ■ 꼭 확인해 주세요
 
 · 월 구독료는 리워드로 적립되어 다음 여행에 사용할 수 있습니다.
-· 가입비와 구독료는 각 결제일로부터 14일 이내, 해당 결제분만 환불됩니다.
+· 가입비와 구독료는 각 결제일로부터 14일 이내, 해당 결제분만 환불됩니다.${r===1100?'\n· 업그레이드 후 1회에 한해 다운그레이드가 가능합니다.':''}
 · 최저가 크루즈는 특별 규정이 적용되어 예약 후 환불, 날짜 변경, 이름 변경이 불가합니다.
-· 예상 금액이며, 실제 금액은 예약 시점의 요금과 환율에 따라 달라질 수 있습니다.`;
+· 예상 금액이며, 실제 금액은 예약 시점의 요금과 환율에 따라 달라질 수 있습니다.
+
+🚶 크루즈는 기본적으로 도보 투어가 가능한 곳이 많아, 기항지를 자유롭게 둘러보실 수 있습니다.`;
  $('msg').textContent='';
 };
 for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('click',()=>{const e=$(b.dataset.k);e.value=n(e.id)+ +b.dataset.d;e.dispatchEvent(new Event('input',{bubbles:true}))});
