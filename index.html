@@ -105,7 +105,8 @@ details>:last-child{margin-bottom:14px}
 </details>
 <details><summary id="exS">별도 비용: 항공료, 월 구독료 등</summary>
 <p class="hint">별도 비용: <span id="exA">항공료, </span>출발까지 월 구독료, 선상 팁, 리워드 처리 수수료</p>
-<p class="hint">유료 옵션: 음료, 와이파이, 기항지 투어, 예약 보호</p>
+<p class="hint">유료 옵션: 음료, 와이파이, 예약 보호</p>
+<p class="hint">개별 지출: 기항지 투어, 이동비, 기항지 식사</p>
 </details>
 </main>
 <script>
@@ -136,7 +137,36 @@ const calc=()=>{
  if(no){set('pp','0원');set('left','')}
  const am=a1.toLocaleString('ko-KR')+'만 원';set('airTag',a1?'항공료 포함':'항공료 별도');$('airR').hidden=!a1;set('airN',`${am} × ${t}명`);set('airW',won(air));
  set('exS',a1?'별도 비용: 월 구독료 등':'별도 비용: 항공료, 월 구독료 등');set('exA',a1?'':'항공료, ');
- text=no?'':`🚢 크루즈 총비용 (${t}명)\n\n가입비: ${usd(fee)} (${name}, ${j}명)\n적립 리워드: ${c(rp)} (1인 ${c(r)} × ${j}명)\n객실 요금: ${usd(cabin)}\n리워드 할인: -${usd(disc)}\n객실 낼 금액: ${usd(pay)}${a1?`\n1인 항공료: ${am}`:''}\n\n👉 1인당 ${man(total/t)} (항공료 ${a1?'포함':'별도'})\n\n환율 $1 = ${n('fx').toLocaleString('ko-KR')}원 기준 예상 금액이에요.\n\n별도 비용: ${a1?'':'항공료, '}출발까지 월 구독료, 선상 팁, 리워드 처리 수수료\n유료 옵션: 음료, 와이파이, 기항지 투어, 예약 보호\n월 구독료는 리워드로 쌓여 다음 여행 때 쓸 수 있어요.\n\n환불: 가입비와 구독료는 각 결제일로부터 14일 이내 그 결제분만 가능해요. 크루즈 예약은 규정이 달라요.`;
+ text=no?'':`🚢 크루즈 예상 견적 (${t}명)
+
+👉 1인당 약 ${c(total/t/10000)}만 원
+(항공료 ${a1?'포함':'별도'} · 환율 $1 = ${n('fx').toLocaleString('ko-KR')}원 기준)
+
+━━━━━━━━━━
+■ 계산 내역
+
+· 가입비: ${usd(fee)}
+  (${name}, ${j}명)
+· 적립 리워드: ${c(rp)}
+  (1인 ${c(r)} × ${j}명)
+· 객실 요금: ${usd(cabin)}
+· 리워드 할인: -${usd(disc)}
+· 객실 결제 금액: ${usd(pay)}${a1?`\n· 1인 항공료: ${am}`:''}
+
+━━━━━━━━━━
+■ 견적에 포함되지 않은 비용
+
+· 별도 비용: ${a1?'':'항공료, '}출발 전까지의 월 구독료, 선상 팁, 리워드 처리 수수료
+· 유료 옵션(선택): 음료, 와이파이, 예약 보호
+· 개별 지출: 기항지 투어, 이동비, 기항지 식사
+
+━━━━━━━━━━
+■ 꼭 확인해 주세요
+
+· 월 구독료는 리워드로 적립되어 다음 여행에 사용할 수 있습니다.
+· 가입비와 구독료는 각 결제일로부터 14일 이내, 해당 결제분만 환불됩니다.
+· 최저가 크루즈는 특별 규정이 적용되어 예약 후 환불, 날짜 변경, 이름 변경이 불가합니다.
+· 예상 금액이며, 실제 금액은 예약 시점의 요금과 환율에 따라 달라질 수 있습니다.`;
  $('msg').textContent='';
 };
 for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('click',()=>{const e=$(b.dataset.k);e.value=n(e.id)+ +b.dataset.d;e.dispatchEvent(new Event('input',{bubbles:true}))});
