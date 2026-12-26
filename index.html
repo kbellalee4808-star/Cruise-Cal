@@ -50,7 +50,7 @@ h2{font-size:clamp(12.5px,4vw,14px);letter-spacing:-.02em;font-weight:700;margin
 <div class="keys" role="radiogroup" aria-label="가입 방식">
 <label><input type="radio" name="plan" id="p1"><b>$200</b><span>클래식</span></label>
 <label><input type="radio" name="plan" id="p2"><b>$500</b><span>프리미엄</span></label>
-<label><input type="radio" name="plan" id="p3" checked><em aria-hidden="true">🔥</em><b>$700</b><span>업그레이드</span><small>200 + 500</small></label>
+<label><input type="radio" name="plan" id="p3" checked><em aria-hidden="true">🔥</em><b>$700</b><span class="cp">클래식+프리미엄</span><small>200 + 500</small></label>
 </div>
 <div class="r" aria-live="polite"><span>적립되는 리워드</span><b id="rpBig"></b></div>
 <p class="tip">업그레이드 후 1회에 한해 다운그레이드할 수 있어요.</p>
@@ -122,6 +122,8 @@ details>:last-child{margin-bottom:14px}
 h1{font-size:16px}.scr{padding-top:5px;padding-bottom:5px}.scr span,.scr small{font-size:13px}#pp{font-size:30px}
 h2{font-size:16px}.keys b{font-size:22px}.r{font-size:17px}.r b{font-size:30px}
 .l,.st{font-size:17px}.v input,.st input,select{font-size:20px}summary{font-size:16px}#copy{font-size:16px}.tip{font-size:13px}}
+.keys .cp{letter-spacing:-.04em;white-space:nowrap}
+@media(max-width:359px){.keys .cp{font-size:12px;letter-spacing:-.07em}}
 </style>
 </main>
 <script>
