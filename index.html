@@ -43,7 +43,7 @@ h2{font-size:15px;font-weight:700;margin:16px 0 7px}
 .r{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:4px 16px;border-radius:14px;color:#1B3A5C;background:linear-gradient(112deg,#e6ca8c,#f3e3bd 55%,#e6ca8c)}
 .r span{font-weight:500}.r b{font-size:28px;line-height:1.4;font-weight:700}
 </style>
-<div class="lcd"><svg viewBox="0 0 62 80" aria-hidden="true"><rect x="1" y="1" width="60" height="78" rx="10" fill="#FAF7F2"/><rect x="10" y="10" width="42" height="17" rx="4" fill="#1B3A5C"/><path d="M35 18.5h12" stroke="#dfbf78" stroke-width="3" stroke-linecap="round"/><rect x="10" y="34" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="34" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="34" width="12" height="10" rx="3" fill="#dfbf78"/><rect x="10" y="48" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="48" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="48" width="12" height="10" rx="3" fill="#dfbf78"/><rect x="10" y="62" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="62" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="62" width="12" height="10" rx="3" fill="#dfbf78"/></svg><div><h1>크루즈 총비용 계산기</h1><div class="scr" aria-live="polite"><span>1인당<small>항공료 별도</small></span><b id="pp"></b></div></div></div>
+<div class="lcd"><svg viewBox="0 0 62 80" aria-hidden="true"><rect x="1" y="1" width="60" height="78" rx="10" fill="#FAF7F2"/><rect x="10" y="10" width="42" height="17" rx="4" fill="#1B3A5C"/><path d="M35 18.5h12" stroke="#dfbf78" stroke-width="3" stroke-linecap="round"/><rect x="10" y="34" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="34" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="34" width="12" height="10" rx="3" fill="#dfbf78"/><rect x="10" y="48" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="48" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="48" width="12" height="10" rx="3" fill="#dfbf78"/><rect x="10" y="62" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="62" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="62" width="12" height="10" rx="3" fill="#dfbf78"/></svg><div><h1>크루즈 총비용 계산기</h1><div class="scr" aria-live="polite"><span>1인당<small id="airTag">항공료 별도</small></span><b id="pp"></b></div></div></div>
 <h2>가입 방식을 골라주세요</h2>
 <div class="keys" role="radiogroup" aria-label="가입 방식">
 <label><input type="radio" name="plan" id="p1"><b>$200</b><span>클래식</span></label>
@@ -53,10 +53,10 @@ h2{font-size:15px;font-weight:700;margin:16px 0 7px}
 <div class="r" aria-live="polite"><span>적립되는 리워드</span><b id="rpBig"></b></div>
 <style>
 .box{background:var(--card);border-radius:14px;padding:0 16px}
-.l{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}.l:last-child,.l:has(+[hidden]){border:0}.l[hidden]{display:none}
+.l{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}.l:last-child{border:0}.l[hidden]{display:none}
 .l small{font-size:13px;color:var(--sub)}
 .v{display:flex;align-items:center;gap:4px;font-weight:700}
-.v input{width:100px;height:42px;border:0;border-radius:8px;background:none;text-align:right;font-size:19px;font-weight:700;padding:0 4px}
+.v input::placeholder{color:var(--sub);opacity:.6}.v input{width:100px;height:42px;border:0;border-radius:8px;background:none;text-align:right;font-size:19px;font-weight:700;padding:0 4px}
 #cabL.need .v{color:var(--rw)}#cabL.need .v input{background:light-dark(#faf3e2,#33362f)}
 .duo{display:grid;grid-template-columns:1fr 1fr;padding:0 6px 0 16px}.st{display:flex;align-items:center}.st span{flex:1}.st+.st{border-left:1px solid var(--line);padding-left:14px}
 .st button{width:36px;height:48px;border:0;background:none;font-size:22px;cursor:pointer}.st button:disabled{opacity:.25}
@@ -71,6 +71,7 @@ select{height:42px;border:0;background:var(--card);font-size:17px;font-weight:70
 <label class="l" id="cabL"><span>객실 1개 전체</span><span class="v">$<input id="cabin" inputmode="numeric" value="4,200"></span></label>
 <label class="l"><span>환율 $1</span><select id="fxs"><option value="1300">1,300원</option><option value="1350" selected>1,350원</option><option value="1400">1,400원</option><option value="1450">1,450원</option><option value="1500">1,500원</option><option value="etc">기타 (직접 입력)</option></select></label>
 <label class="l" id="fxL" hidden><span>직접 입력</span><span class="v"><input id="fx" inputmode="decimal" value="1,350">원</span></label>
+<label class="l"><span>1인 항공료 <small>(선택)</small></span><span class="v"><input id="air" inputmode="numeric" value="" placeholder="0">만 원</span></label>
 </div>
 <style>
 .top{position:relative;margin-top:14px}#copy{position:absolute;top:3px;right:0;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--pick);color:var(--pickink);font-size:15px;font-weight:700;cursor:pointer}.top summary{padding-right:112px}#msg:empty{display:none}
@@ -78,7 +79,7 @@ details{border-bottom:1px solid var(--line)}
 summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px;color:var(--sub)}details[open] summary::after{content:"−"}
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}
-.row span:last-child{font-weight:700;white-space:nowrap}.row small{display:block;font-size:13px;color:var(--sub)}
+.row span:last-child{font-weight:700;white-space:nowrap}.row[hidden]{display:none}.row small{display:block;font-size:13px;color:var(--sub)}
 .row.d span{color:var(--rw)}.row.s{font-weight:700}
 details>:last-child{margin-bottom:14px}
 </style>
@@ -88,6 +89,7 @@ details>:last-child{margin-bottom:14px}
 <div class="row d"><span>리워드 할인<small id="rpN"></small></span><span id="disc"></span></div>
 <div class="row s"><span>객실 낼 금액</span><span id="pay"></span></div>
 <div class="row"><span>원화 합계<small id="usdN"></small></span><span id="usdW"></span></div>
+<div class="row" id="airR" hidden><span>항공료<small id="airN"></small></span><span id="airW"></span></div>
 <p class="hint">예약 1회당 객실 요금의 최대 50%까지 리워드로 할인돼요. 이미 예약한 크루즈가 있으면 최대 17%까지예요. <span id="left"></span></p>
 </details></div><p class="hint" id="msg" role="status"></p>
 <details><summary>월 구독료와 리워드 안내</summary>
@@ -99,8 +101,8 @@ details>:last-child{margin-bottom:14px}
 <p class="hint">14일이 지난 결제분은 현금으로 환불되지 않고, 낸 구독료만큼 리워드로 남아요.</p>
 <p class="hint">크루즈 예약은 규정이 달라요. 최저가 예약은 환불, 날짜 변경, 이름 변경이 안 돼요.</p>
 </details>
-<details><summary>별도 비용: 항공료, 월 구독료 등</summary>
-<p class="hint">별도 비용: 항공료, 출발까지 월 구독료, 선상 팁, 리워드 처리 수수료</p>
+<details><summary id="exS">별도 비용: 항공료, 월 구독료 등</summary>
+<p class="hint">별도 비용: <span id="exA">항공료, </span>출발까지 월 구독료, 선상 팁, 리워드 처리 수수료</p>
 <p class="hint">유료 옵션: 음료, 와이파이, 기항지 투어, 예약 보호</p>
 </details>
 </main>
@@ -113,13 +115,14 @@ const $=i=>document.getElementById(i),
  man=x=>'약 '+c(x/10000)+'만 원';
 const plans={p1:['클래식',200,350],p2:['프리미엄',500,800],p3:['클래식 → 프리미엄 업그레이드',700,1100]};
 let text='';
+const airOne=()=>{const x=n('air');return x>=10000?x/10000:x};
 const calc=()=>{
  const etc=$('fxs').value==='etc';$('fxL').hidden=!etc;if(!etc)$('fx').value=(+$('fxs').value).toLocaleString('ko-KR');
  const t=n('trav');if(n('join')>t)$('join').value=t;
  const j=n('join'),[name,f,r]=plans[Object.keys(plans).find(k=>$(k).checked)];
  const fee=f*j,rp=r*j,cabin=n('cabin'),rate=.5;
  const disc=Math.min(rp,Math.floor(cabin*rate)),pay=cabin-disc,fx=n('fx');
- const uw=(fee+pay)*fx,total=uw;
+ const uw=(fee+pay)*fx,a1=airOne(),air=a1*10000*t,total=uw+air;
  const set=(i,v)=>$(i).textContent=v;
  set('feeN',`${name} ${usd(f)} × ${j}명`);set('fee',usd(fee));set('cab',usd(cabin));
  set('rpN',`적립 ${c(rp)} 중 ${c(disc)} 사용`);set('disc','−'+usd(disc));set('pay',usd(pay));
@@ -129,12 +132,15 @@ const calc=()=>{
  set('left',rp>disc?`남은 리워드 ${c(rp-disc)}은 다음 여행에 쓸 수 있어요.`:'');
  const no=!cabin;$('cabL').classList.toggle('need',no);
  if(no){set('pp','0원');set('left','')}
- text=no?'':`🚢 크루즈 총비용 (${t}명)\n\n가입비: ${usd(fee)} (${name}, ${j}명)\n적립 리워드: ${c(rp)} (1인 ${c(r)} × ${j}명)\n객실 요금: ${usd(cabin)}\n리워드 할인: -${usd(disc)}\n객실 낼 금액: ${usd(pay)}\n\n👉 1인당 ${man(total/t)} (항공료 별도)\n\n환율 $1 = ${n('fx').toLocaleString('ko-KR')}원 기준 예상 금액이에요.\n\n별도 비용: 항공료, 출발까지 월 구독료, 선상 팁, 리워드 처리 수수료\n유료 옵션: 음료, 와이파이, 기항지 투어, 예약 보호\n월 구독료는 리워드로 쌓여 다음 여행 때 쓸 수 있어요.\n\n환불: 가입비와 구독료는 각 결제일로부터 14일 이내 그 결제분만 가능해요. 크루즈 예약은 규정이 달라요.`;
+ const am=a1.toLocaleString('ko-KR')+'만 원';set('airTag',a1?'항공료 포함':'항공료 별도');$('airR').hidden=!a1;set('airN',`${am} × ${t}명`);set('airW',won(air));
+ set('exS',a1?'별도 비용: 월 구독료 등':'별도 비용: 항공료, 월 구독료 등');set('exA',a1?'':'항공료, ');
+ text=no?'':`🚢 크루즈 총비용 (${t}명)\n\n가입비: ${usd(fee)} (${name}, ${j}명)\n적립 리워드: ${c(rp)} (1인 ${c(r)} × ${j}명)\n객실 요금: ${usd(cabin)}\n리워드 할인: -${usd(disc)}\n객실 낼 금액: ${usd(pay)}${a1?`\n1인 항공료: ${am}`:''}\n\n👉 1인당 ${man(total/t)} (항공료 ${a1?'포함':'별도'})\n\n환율 $1 = ${n('fx').toLocaleString('ko-KR')}원 기준 예상 금액이에요.\n\n별도 비용: ${a1?'':'항공료, '}출발까지 월 구독료, 선상 팁, 리워드 처리 수수료\n유료 옵션: 음료, 와이파이, 기항지 투어, 예약 보호\n월 구독료는 리워드로 쌓여 다음 여행 때 쓸 수 있어요.\n\n환불: 가입비와 구독료는 각 결제일로부터 14일 이내 그 결제분만 가능해요. 크루즈 예약은 규정이 달라요.`;
  $('msg').textContent='';
 };
 for(const b of document.querySelectorAll('[data-k]'))b.addEventListener('click',()=>{const e=$(b.dataset.k);e.value=n(e.id)+ +b.dataset.d;e.dispatchEvent(new Event('input',{bubbles:true}))});
 $('fxs').addEventListener('change',()=>{calc();if($('fxs').value==='etc')$('fx').focus()});
 $('cabin').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,7);e.target.value=d&&(+d).toLocaleString('ko-KR')});
+$('air').addEventListener('focus',e=>e.target.select());$('air').addEventListener('blur',e=>{const a=airOne();e.target.value=a?a.toLocaleString('ko-KR'):'';calc()});
 document.addEventListener('input',calc);document.addEventListener('change',calc);
 for(const i of['cabin','fx']){$(i).addEventListener('focus',e=>e.target.select());$(i).addEventListener('blur',e=>e.target.value=n(i).toLocaleString('ko-KR'))}
 $('copy').addEventListener('click',async()=>{if(!text){$('msg').textContent='객실 전체 요금을 먼저 입력해 주세요.';$('cabin').focus();return}try{await navigator.clipboard.writeText(text);$('msg').textContent='';$('copy').textContent='복사됐어요';setTimeout(()=>$('copy').textContent='카톡 복사',1800)}catch{$('msg').textContent='복사가 안 됐어요. 화면을 캡처해서 보내주세요.'}});
