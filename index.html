@@ -26,6 +26,7 @@ input,button,select{font:inherit;color:inherit}
 .scr span{font-size:13px;line-height:1.4;padding-bottom:6px;color:#d3dae3;white-space:nowrap}.scr small{display:block;font-size:12px;color:#a9b6c6}
 #pp{font:500 32px/1.35 var(--num);letter-spacing:-.03em;white-space:nowrap}
 h2{margin:calc(13px + var(--u)) 0 7px;font-size:clamp(12.5px,3.9vw,15px);line-height:1.35;font-weight:500;letter-spacing:-.02em}
+.keys em[hidden]{display:none}h2 small{margin-left:4px;font-size:12px;font-weight:400;color:var(--gold);white-space:nowrap}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .keys label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(65px + var(--u));padding:3px 0;border:1px solid var(--line);border-radius:6px;text-align:center;cursor:pointer}
 .keys input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -70,11 +71,11 @@ body{font-size:16px}main{padding:0 22px 32px}.lcd{margin:0 -22px;padding:15px 22
 <body>
 <main>
 <div class="lcd"><h1><svg viewBox="0 0 17 21" fill="none" stroke="#e0c994" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x=".9" y=".9" width="15.2" height="19.2" rx="2.4"/><path d="M4.2 4.6h8.6v3H4.2z"/><path d="M4.6 11.4h.01M8.5 11.4h.01M12.4 11.4h.01M4.6 15.6h.01M8.5 15.6h.01M12.4 15.6h.01" stroke-width="1.9"/></svg>크루즈 총비용 계산기</h1><div class="scr" aria-live="polite"><span>1인당<small id="airTag">항공료 별도</small></span><b id="pp"></b></div></div>
-<h2>가입 방식을 골라주세요</h2>
+<h2>가입 방식을 골라주세요 <small>🔥 이 요금에 가장 저렴</small></h2>
 <div class="keys" role="radiogroup" aria-label="가입 방식">
-<label><input type="radio" name="plan" id="p1"><b>$200</b><span>클래식</span></label>
-<label><input type="radio" name="plan" id="p2"><b>$500</b><span>프리미엄</span></label>
-<label><input type="radio" name="plan" id="p3" checked><em aria-hidden="true">🔥</em><b>$700</b><span class="cp">클래식+프리미엄</span><small>$200 + $500</small></label>
+<label><input type="radio" name="plan" id="p1"><em id="f1" hidden>🔥</em><b>$200</b><span>클래식</span></label>
+<label><input type="radio" name="plan" id="p2"><em id="f2" hidden>🔥</em><b>$500</b><span>프리미엄</span></label>
+<label><input type="radio" name="plan" id="p3" checked><em id="f3" hidden>🔥</em><b>$700</b><span class="cp">클래식+프리미엄</span><small>$200 + $500</small></label>
 </div>
 <div class="r" aria-live="polite"><span>적립되는 리워드</span><b id="rpBig"></b></div>
 <p class="tip">업그레이드 후 1회에 한해 다운그레이드할 수 있어요.</p>
@@ -97,6 +98,7 @@ body{font-size:16px}main{padding:0 22px 32px}.lcd{margin:0 -22px;padding:15px 22
 <p class="hint">예약 1회당 객실 요금의 최대 50%까지 리워드로 할인돼요. 이미 예약한 크루즈가 있으면 최대 17%까지예요. <span id="left"></span></p>
 </details></div><p class="hint" id="msg" role="status"></p>
 <details><summary>월 구독료와 리워드 안내</summary>
+<p class="hint">🔥는 가입비와 객실 결제 금액을 더해 가장 저렴한 방식이에요. 월 구독료는 포함하지 않았어요.</p>
 <p class="hint">월 구독료는 리워드로 쌓여 다음 여행에 쓸 수 있어요. 예약한 크루즈를 탈 때까지는 멤버십을 유지해 주세요.</p>
 <p class="hint">구독을 멈추면(비활성화) 낸 구독료만큼 비활성화 지갑에 적립되고, 예약 1회당 객실 요금의 최대 17%까지 쓸 수 있어요.</p>
 </details>
@@ -137,6 +139,8 @@ const calc=()=>{
  set('pp',man(total/t));set('rpBig','+'+c(rp));
  for(const b of document.querySelectorAll('[data-k]')){const x=n(b.dataset.k)+ +b.dataset.d;b.disabled=x<1||x>(b.dataset.k==='trav'?4:t)}
  set('left',rp>disc?`남은 리워드 ${c(rp-disc)}은 다음 여행에 쓸 수 있어요.`:'');
+ const cost=Object.entries(plans).map(([k,[,f1,r1]])=>[k,f1*j-Math.min(r1*j,Math.floor(cabin*.5))]),low=Math.min(...cost.map(x=>x[1])),best=cost.filter(x=>x[1]===low).pop()[0];
+ for(const k in plans)$('f'+k[1]).hidden=!cabin||k!==best;
  ['cabin','air','fx'].forEach(fit);
  const no=!cabin;$('cabL').classList.toggle('need',no);
  if(no){set('pp','0원');set('left','')}
