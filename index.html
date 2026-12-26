@@ -45,7 +45,7 @@ h2{margin:calc(13px + var(--u)) 0 7px;font-size:clamp(12.5px,3.9vw,15px);line-he
 .st button::after{content:"";position:absolute;inset:-9px -4px}.st button:disabled{opacity:.35}
 .st input{width:30px;border:0;padding:0;background:none;text-align:center;font:500 18px var(--num)}
 .l{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:calc(39px + var(--u));border-bottom:1px solid var(--line)}
-.l:last-child{border:0}.l[hidden]{display:none}.l small{font-size:12px;color:var(--sub)}
+.l:last-child{border:0}.l[hidden]{display:none}.l small{font-size:12px;color:var(--sub)}.nm{white-space:nowrap;overflow:hidden}.nm small{margin-left:5px;color:var(--gold)}@media(max-width:350px){.nm small{font-size:11px;letter-spacing:-.04em;margin-left:2px}}
 .v{display:flex;align-items:baseline;gap:1px;font-size:19px;flex:none;white-space:nowrap;font-weight:500}
 .v input{width:3ch;height:36px;border:0;padding:0;border-radius:4px;background:none;text-align:right;font:500 19px var(--num)}
 .v input::placeholder{color:var(--sub);opacity:.6}#cabL.need .v{color:var(--gold)}
@@ -82,8 +82,8 @@ body{font-size:16px}main{padding:0 22px 32px}.lcd{margin:0 -22px;padding:15px 22
 <div class="box duo"><div class="st"><span>여행</span><button data-k="trav" data-d="-1" aria-label="여행 인원 줄이기">−</button><input id="trav" value="2" readonly tabindex="-1" aria-label="여행 인원"><button data-k="trav" data-d="1" aria-label="여행 인원 늘리기">+</button></div><div class="st"><span>가입</span><button data-k="join" data-d="-1" aria-label="가입 인원 줄이기">−</button><input id="join" value="2" readonly tabindex="-1" aria-label="가입 인원"><button data-k="join" data-d="1" aria-label="가입 인원 늘리기">+</button></div></div>
 <h2>객실 전체 요금을 입력해 주세요</h2>
 <div class="box">
-<label class="l" id="cabL"><span>객실 1개 전체</span><span class="v">$<input id="cabin" inputmode="numeric" value="4,400"></span></label>
-<label class="l fxl"><span>환율 $1</span><span class="v"><svg viewBox="0 0 11 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5l4-3.8 4 3.8M1.5 9l4 3.8 4-3.8"/></svg><span id="fxT">1,350원</span></span><select id="fxs" aria-label="환율"><option value="1300">1,300원</option><option value="1350" selected>1,350원</option><option value="1400">1,400원</option><option value="1450">1,450원</option><option value="1500">1,500원</option><option value="etc">기타 (직접 입력)</option></select></label>
+<label class="l" id="cabL"><span class="nm">객실 1개 전체 <small>객실가 입력해 주세요</small></span><span class="v">$<input id="cabin" inputmode="numeric" value="4,400"></span></label>
+<label class="l fxl"><span class="nm">환율 $1 <small>환율 변경 가능</small></span><span class="v"><svg viewBox="0 0 11 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 5l4-3.8 4 3.8M1.5 9l4 3.8 4-3.8"/></svg><span id="fxT">1,350원</span></span><select id="fxs" aria-label="환율"><option value="1300">1,300원</option><option value="1350" selected>1,350원</option><option value="1400">1,400원</option><option value="1450">1,450원</option><option value="1500">1,500원</option><option value="etc">기타 (직접 입력)</option></select></label>
 <label class="l" id="fxL" hidden><span>직접 입력</span><span class="v"><input id="fx" inputmode="decimal" value="1,350">원</span></label>
 <label class="l"><span>1인 항공료 <small>(선택)</small></span><span class="v"><input id="air" inputmode="numeric" value="" placeholder="0">만 원</span></label>
 </div>
