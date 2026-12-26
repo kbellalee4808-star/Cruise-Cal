@@ -16,7 +16,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",sans-serif;word-break:keep-all;overflow-x:clip}
-main{max-width:480px;margin:auto;padding:0 20px 40px}
+main{max-width:480px;margin:auto;padding:0 18px 12px}
 input,button,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--rw);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -25,23 +25,23 @@ input,button,select{font:inherit;color:inherit}
 <body>
 <main>
 <style>
-.lcd{position:sticky;top:0;z-index:2;margin:0 -20px;padding:14px 20px;background:#1B3A5C;color:#fff;display:flex;align-items:center;gap:14px}
-.lcd svg{width:62px;height:80px;flex:none}.lcd>div{flex:1}
-h1{font-size:15px;font-weight:700;margin:0 0 6px}
-.scr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:#FAF7F2;color:#1B3A5C}
-.scr span{font-size:13px;line-height:1.35;white-space:nowrap}.scr small{display:block;font-size:13px;color:#5b6b7d}
-#pp{font-size:29px;line-height:1.45;font-weight:700;white-space:nowrap}
-@media(max-width:350px){#pp{font-size:23px}.lcd svg{width:46px;height:60px}}
-h2{font-size:clamp(13px,4.2vw,15px);letter-spacing:-.02em;font-weight:700;margin:16px 0 7px}
+.lcd{position:sticky;top:0;z-index:2;margin:0 -18px;padding:9px 18px;background:#1B3A5C;color:#fff;display:flex;align-items:center;gap:14px}
+.lcd svg{width:48px;height:62px;flex:none}.lcd>div{flex:1}
+h1{font-size:14px;line-height:1.3;font-weight:700;margin:0 0 4px}
+.scr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 12px;border-radius:9px;background:#FAF7F2;color:#1B3A5C}
+.scr span{font-size:12px;line-height:1.3;white-space:nowrap}.scr small{display:block;font-size:12px;color:#5b6b7d}
+#pp{font-size:25px;line-height:1.4;font-weight:700;white-space:nowrap}
+@media(max-width:350px){#pp{font-size:22px}.lcd svg{width:43px;height:56px}}
+h2{font-size:clamp(12.5px,4vw,14px);letter-spacing:-.02em;font-weight:700;margin:9px 0 4px;line-height:1.35}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:14px;padding:4px}
-.keys label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;border-radius:11px;text-align:center;cursor:pointer}
+.keys label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;border-radius:11px;text-align:center;cursor:pointer}
 .keys input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.keys b{font-size:21px;font-weight:700;line-height:1.3}.keys span{font-size:13px;line-height:1.3}
-.keys em{position:absolute;top:-19px;right:2px;font-style:normal;font-size:22px;line-height:1.2;pointer-events:none}
+.keys b{font-size:18px;font-weight:700;line-height:1.2}.keys span{font-size:12px;line-height:1.25}
+.keys em{position:absolute;top:-16px;right:2px;font-style:normal;font-size:19px;line-height:1.2;pointer-events:none}
 .keys label:has(:checked){background:var(--pick);color:var(--pickink)}
 .keys label:has(:focus-visible){outline:2px solid var(--rw);outline-offset:1px}
-.r{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:4px 16px;border-radius:14px;color:#1B3A5C;background:linear-gradient(112deg,#e6ca8c,#f3e3bd 55%,#e6ca8c)}
-.r span{font-weight:500}.r b{font-size:28px;line-height:1.4;font-weight:700}
+.r{display:flex;justify-content:space-between;align-items:center;margin-top:5px;padding:1px 16px;font-size:15px;border-radius:14px;color:#1B3A5C;background:linear-gradient(112deg,#e6ca8c,#f3e3bd 55%,#e6ca8c)}
+.r span{font-weight:500}.r b{font-size:23px;line-height:1.45;font-weight:700}
 </style>
 <div class="lcd"><svg viewBox="0 0 62 80" aria-hidden="true"><rect x="1" y="1" width="60" height="78" rx="10" fill="#FAF7F2"/><rect x="10" y="10" width="42" height="17" rx="4" fill="#1B3A5C"/><path d="M35 18.5h12" stroke="#dfbf78" stroke-width="3" stroke-linecap="round"/><rect x="10" y="34" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="34" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="34" width="12" height="10" rx="3" fill="#dfbf78"/><rect x="10" y="48" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="48" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="48" width="12" height="10" rx="3" fill="#dfbf78"/><rect x="10" y="62" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="25" y="62" width="12" height="10" rx="3" fill="#cdd7e2"/><rect x="40" y="62" width="12" height="10" rx="3" fill="#dfbf78"/></svg><div><h1>크루즈 총비용 계산기</h1><div class="scr" aria-live="polite"><span>1인당<small id="airTag">항공료 별도</small></span><b id="pp"></b></div></div></div>
 <h2>가입 방식을 골라주세요</h2>
@@ -53,15 +53,15 @@ h2{font-size:clamp(13px,4.2vw,15px);letter-spacing:-.02em;font-weight:700;margin
 <div class="r" aria-live="polite"><span>적립되는 리워드</span><b id="rpBig"></b></div>
 <style>
 .box{background:var(--card);border-radius:14px;padding:0 16px}
-.l{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line)}.l:last-child{border:0}.l[hidden]{display:none}
+.l{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:37px;font-size:15px;border-bottom:1px solid var(--line)}.l:last-child{border:0}.l[hidden]{display:none}
 .l small{font-size:13px;color:var(--sub)}
 .v{display:flex;align-items:center;gap:4px;font-weight:700}
-.v input::placeholder{color:var(--sub);opacity:.6}.v input{width:100px;height:42px;border:0;border-radius:8px;background:none;text-align:right;font-size:19px;font-weight:700;padding:0 4px}
+.v input::placeholder{color:var(--sub);opacity:.6}.v input{width:100px;height:34px;border:0;border-radius:8px;background:none;text-align:right;font-size:17px;font-weight:700;padding:0 4px}
 #cabL.need .v{color:var(--rw)}#cabL.need .v input{background:light-dark(#faf3e2,#33362f)}
-.duo{display:grid;grid-template-columns:1fr 1fr;padding:0 6px 0 16px}.st{display:flex;align-items:center}.st span{flex:1}.st+.st{border-left:1px solid var(--line);padding-left:14px}
-.st button{width:36px;height:48px;border:0;background:none;font-size:22px;cursor:pointer}.st button:disabled{opacity:.25}
-.st input{width:22px;border:0;background:none;text-align:center;font-size:19px;font-weight:700;padding:0}
-select{height:42px;border:0;background:var(--card);font-size:17px;font-weight:700;border-radius:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;padding:0 6px 0 16px}.st{font-size:15px;display:flex;align-items:center}.st span{flex:1}.st+.st{border-left:1px solid var(--line);padding-left:14px}
+.st button{width:36px;height:38px;border:0;background:none;font-size:22px;cursor:pointer}.st button:disabled{opacity:.25}
+.st input{width:22px;border:0;background:none;text-align:center;font-size:17px;font-weight:700;padding:0}
+select{height:34px;border:0;background:var(--card);font-size:17px;font-weight:700;border-radius:8px}
 .v{white-space:nowrap;flex:none}#air{width:62px}
 @media(max-width:350px){.duo{padding:0 2px 0 12px}.st+.st{padding-left:10px}.st button{width:30px}.st input{width:20px}}
 .hint{font-size:13px;color:var(--sub);margin:8px 2px 0}
@@ -76,9 +76,9 @@ select{height:42px;border:0;background:var(--card);font-size:17px;font-weight:70
 <label class="l"><span>1인 항공료 <small>(선택)</small></span><span class="v"><input id="air" inputmode="numeric" value="" placeholder="0">만 원</span></label>
 </div>
 <style>
-.top{position:relative;margin-top:14px}#copy{position:absolute;top:3px;right:0;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--pick);color:var(--pickink);font-size:15px;font-weight:700;cursor:pointer}.top summary{padding-right:112px}#msg:empty{display:none}
+.top{position:relative;margin-top:7px}#copy{position:absolute;top:2px;right:0;height:31px;padding:0 14px;border:0;border-radius:10px;background:var(--pick);color:var(--pickink);font-size:15px;font-weight:700;cursor:pointer}.top summary{padding-right:112px}#msg:empty{display:none}
 details{border-bottom:1px solid var(--line)}
-summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:35px;font-size:14px;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-size:20px;color:var(--sub)}details[open] summary::after{content:"−"}
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}
 .row span:last-child{font-weight:700;white-space:nowrap}.row[hidden]{display:none}.row small{display:block;font-size:13px;color:var(--sub)}
