@@ -11,7 +11,7 @@
 <meta property="og:description" content="가입 방식과 인원, 객실 요금을 넣으면 1인당 크루즈 비용이 바로 나와요.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--u:clamp(0px,(100svh - 640px)/14,5px);color-scheme:light dark;--bg:light-dark(#FAF7F2,#0e1c2c);--card:light-dark(#fff,#17293d);--ink:light-dark(#1B3A5C,#f3eee4);--sub:light-dark(#5b6b7d,#b3bfcc);--line:light-dark(#ece7dd,#2b3f55);--rw:light-dark(#8a6414,#e8cd8d);--pick:light-dark(#1B3A5C,#f3eee4);--pickink:light-dark(#fff,#14263a)}
+:root{--u:clamp(0px,(100svh - 535px)/11,11px);color-scheme:light dark;--bg:light-dark(#FAF7F2,#0e1c2c);--card:light-dark(#fff,#17293d);--ink:light-dark(#1B3A5C,#f3eee4);--sub:light-dark(#5b6b7d,#b3bfcc);--line:light-dark(#ece7dd,#2b3f55);--rw:light-dark(#8a6414,#e8cd8d);--pick:light-dark(#1B3A5C,#f3eee4);--pickink:light-dark(#fff,#14263a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:120px}
@@ -113,10 +113,15 @@ details>:last-child{margin-bottom:14px}
 </details>
 <p class="tip">크루즈는 기본적으로 도보 투어가 가능한 곳이 많아요.</p>
 <style>
-@media(min-width:360px) and (min-height:690px){
-h1{font-size:15px}.scr span,.scr small,.keys span{font-size:13px}#pp{font-size:28px}
-h2{font-size:15px}.keys b{font-size:20px}.r{font-size:16px}.r b{font-size:25px}
-.l,.st{font-size:16px}.v input,.st input,select{font-size:18px}summary{font-size:15px}}
+@media(min-height:600px){
+.keys b{font-size:20px}.keys span{font-size:13px}.keys small{font-size:12px}
+.r{font-size:16px}.r b{font-size:27px}.l,.st{font-size:16px}
+.v input,.st input,select{font-size:19px}summary{font-size:15px}}
+@media(min-width:360px) and (min-height:600px){
+.lcd{padding-top:13px;padding-bottom:13px}.lcd svg{width:60px;height:78px}
+h1{font-size:16px}.scr{padding-top:5px;padding-bottom:5px}.scr span,.scr small{font-size:13px}#pp{font-size:30px}
+h2{font-size:16px}.keys b{font-size:22px}.r{font-size:17px}.r b{font-size:30px}
+.l,.st{font-size:17px}.v input,.st input,select{font-size:20px}summary{font-size:16px}#copy{font-size:16px}.tip{font-size:13px}}
 </style>
 </main>
 <script>
